@@ -3,6 +3,13 @@ style: "style2 medium lightbox onscroll-fade-in"
 content: |
         <p>Click on the images for related posts</p>
 pictures:
+
+  - title: "Stick Flea Bane"
+    content: "summer memory"
+    thumb: "images/photography_008/06_front.jpg"
+    button: "Details"
+    link: "/posts/photography_008/"
+
   - title: "A Solitary Tobacco Plant"
     content: "street plant"
     thumb: "images/photography_007/01_front.jpg"
