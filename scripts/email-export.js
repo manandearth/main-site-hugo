@@ -19,7 +19,12 @@ if (!fs.existsSync(srcPath)) {
 }
 
 const rawHtml = fs.readFileSync(srcPath, "utf8");
-const html = juice(rawHtml);
+const html = juice(rawHtml)
+  .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+  .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, "")
+  .replace(/<figcaption\b([^>]*)>/gi, "<p$1>")
+  .replace(/<\/figcaption>/gi, "</p>")
+  .replace(/<(\/?)(article|section|header|footer|main|nav|aside|figure)\b/gi, "<$1div");
 
 if (!html.includes("{{ unsubscribe_url }}")) {
   console.warn("⚠️  No {{ unsubscribe_url }} tag found — Buttondown will reject this.");
@@ -29,3 +34,4 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const outPath = path.join(OUT_DIR, `${slug}.html`);
 fs.writeFileSync(outPath, html);
 console.log(`✅ Wrote ${outPath}`);
+
