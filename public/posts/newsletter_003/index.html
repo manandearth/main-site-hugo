@@ -1,0 +1,300 @@
+<!DOCTYPE HTML>
+
+<html>
+	
+	<head>
+	<title>Adam Gefen</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="description" content="">
+	<meta name="author" content="">
+	
+	<meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">	
+    <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
+    <link rel="manifest" href="../../site.webmanifest">
+    <link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
+	
+	
+	
+	
+	
+	<link rel="stylesheet" href="../../css/main.min.css">
+	
+	
+	
+	<noscript><link rel="stylesheet" href="../../css/noscript.min.css" /></noscript>
+	
+
+	
+	<link rel="stylesheet" href="../../css/fontawesome-all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../../css/custom.css">
+
+</head>
+
+
+	<body class="is-preload">
+
+		
+		<div id="wrapper" class="divided">
+
+  <header class="site-header">
+  <nav class="nav">
+    <a href="../../" class="nav-logo">Adam Gefen</a>
+
+
+    <button class="nav-toggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+
+    <ul class="nav-links">
+      <li><a href="../../tags/photography">Photography</a></li>
+      <li><a href="../../tags/words/">Writing</a></li>
+      <li><a href="../../tags/penart/">Pen-art</a></li>
+      <li><a href="../../tags/newsletter/">Newsletter</a></li>
+    </ul>
+  </nav>
+</header>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const toggle = document.querySelector(".nav-toggle");
+  const links = document.querySelector(".nav-links");
+  toggle.addEventListener("click", () => {
+    links.classList.toggle("open");
+  });
+});
+</script>
+
+  
+  
+    <section id="words-post" class="wrapper style2">
+  <div class="inner">
+    <div class="post-title">manandearth, December 2026</div>
+  </div>
+  <div>
+    
+    </div>
+  </div>
+</section>
+<div class="gallery-post-content">
+<p>
+<span class="dropcap">I</span> had a little flashback, chemically induced to be honest. A little plastic bottle, candle scent, cottage industry printed label lists the ingredients, all laboratory produced. I removed the cap and was thrown to Camden Lock 1996, fluorescence knock-out. I thank the gods of time for not introducing generative AI in the 1990s. Allow us to navigate that cacophony alone, without a search engine. There were three bottles there, each one sending me to a different corner of that grimey place by the canal at the end of an era, one that probably lasted till the mid 2000s. Where did we find knowledge before then? And do we really know more with the unlimited access we gained since? Debatable. The promise of the internet only resulted in more ignorance and more falsehood, what hope we had for a greater democracy was lost to post capitalism and a surge in authoritarianism.
+</p>
+</p>
+<div class="subscribe-frame">
+  <div class="subscribe-text">To subscribe to the newsletter, delivered to your mailbox monthly just like in the good old days, please enter your email below:</div>
+  <form
+    action="https://buttondown.com/api/emails/embed-subscribe/manandearth"
+    method="post"
+    class="embeddable-buttondown-form signup subscribe-form"
+    novalidate
+  >
+    <input type="email" name="email" placeholder="Enter your email" aria-label="Email address" autocomplete="email" required />
+    <input type="submit" value="Subscribe" disabled />
+  </form>
+</div>
+
+
+
+
+<dialog id="subscribe-modal" class="subscribe-modal" aria-labelledby="subscribe-modal-title">
+  <h2 id="subscribe-modal-title"></h2>
+  <p id="subscribe-modal-body"></p>
+  <button type="button" id="subscribe-modal-verify" hidden>Verify and subscribe</button>
+  <button type="button" class="subscribe-modal-close">Close</button>
+</dialog>
+
+<style>
+  .subscribe-form input[type="submit"]:disabled { opacity: .5; cursor: not-allowed; }
+  .subscribe-form input[type="email"][aria-invalid="true"] { outline: 2px solid #c0392b; }
+  .subscribe-modal { border: 1px solid #ccc; border-radius: 8px; padding: 1.5rem 2rem; max-width: 26rem; }
+  .subscribe-modal::backdrop { background: rgba(0,0,0,.5); }
+  .subscribe-modal h2 { margin-top: 0; }
+  .subscribe-modal [hidden] { display: none !important; }
+</style>
+
+<script>
+(function () {
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var modal = document.getElementById('subscribe-modal');
+  var title = document.getElementById('subscribe-modal-title');
+  var body  = document.getElementById('subscribe-modal-body');
+  var verifyBtn = document.getElementById('subscribe-modal-verify');
+  var pending = null; 
+
+  function showModal(t, msg, needsVerify) {
+    title.textContent = t;
+    body.textContent = msg;
+    verifyBtn.hidden = !needsVerify;
+    verifyBtn.style.display = needsVerify ? '' : 'none';
+    modal.showModal();
+  }
+
+  function showAlmostThere(extra) {
+    showModal('Almost there!',
+      (extra || '') + 'Please check your inbox and confirm your subscription.', false);
+  }
+
+  
+  modal.querySelector('.subscribe-modal-close').addEventListener('click', function () { modal.close(); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+
+  
+  
+  
+  
+  verifyBtn.addEventListener('click', function () {
+    if (!pending) return;
+    var form = pending.form, input = pending.input, btn = pending.btn;
+    pending = null;
+
+    form.target = '_blank';
+    form.submit();                 
+    form.target = '';
+
+    
+    setTimeout(function () {
+      form.reset();
+      input.setAttribute('aria-invalid', 'false');
+      btn.disabled = true;
+    }, 0);
+
+    showAlmostThere('Complete the verification in the tab that just opened, then ');
+  });
+
+  function isValid(input) { return EMAIL_RE.test(input.value.trim()); }
+
+  
+  document.addEventListener('input', function (e) {
+    var input = e.target;
+    if (!input.matches('.subscribe-form input[type="email"]')) return;
+    var form = input.form;
+    var valid = isValid(input);
+    form.querySelector('input[type="submit"]').disabled = !valid;
+    input.setAttribute('aria-invalid', (!valid && input.value !== '') ? 'true' : 'false');
+  });
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    if (!form.matches('.subscribe-form')) return;
+    e.preventDefault();
+
+    var input = form.querySelector('input[type="email"]');
+    var btn = form.querySelector('input[type="submit"]');
+    if (!isValid(input)) return;
+
+    btn.disabled = true;
+
+    function needsVerification() {
+      pending = { form: form, input: input, btn: btn };
+      showModal('One more step',
+        'To finish subscribing, please complete a quick verification.', true);
+      btn.disabled = false;
+    }
+
+    function succeeded() {
+      showAlmostThere();
+      form.reset();
+      input.setAttribute('aria-invalid', 'false');
+    }
+
+    
+    
+    
+    fetch(form.action, { method: 'POST', body: new FormData(form), redirect: 'manual' })
+      .then(function (res) {
+        if (res.type === 'opaqueredirect' || res.ok) return succeeded();
+        if (res.status === 400) return needsVerification();
+        throw new Error('unexpected status ' + res.status);
+      })
+      .catch(function () {
+        
+        
+        if (navigator.onLine) return succeeded();
+        showModal('Something went wrong',
+          'Your subscription could not be sent. Please try again later.', false);
+        btn.disabled = false;
+      });
+  });
+})();
+</script>
+
+
+
+<p>
+This is a rap about the streamlined life, the Amazon delivery service, the keyword search, and the carpeted life. The hermetic skirting was never meant to style our homes, leaving no exposed wires and no bare light bulbs. Our walls are now decorated with place holders in Ikea frames and our cafés play copyright free AI imitations. At the same time we are in constant crisis, constant war, constant shortage that manifests in price surges and proclaimed by Youtube prophets, Some posted 2 hours ago, some 2 years.
+</p>
+<p>
+Our homes are littered with a plethora of perfect-locking, ergonomic, well-marketed, colour-themed junk ordered in a click of a button and delivered in an excess of cardboard tomorrow if you order in the next 3 hours and 12 minutes. We live in an experiment, our children live in an experiment, our elderly parents live in an experiment. Information is based on your class, race, and gender more than ever before. Progressive is delusive.. ah no, it is communist, and anti freedom. Freedom is the right to lie. Truth is where you put your money. This game is rigged, but it is not over and we are forced to wait and see it played out, even though we saw it played out so many times before.
+</p>
+<p>
+This is a rap about the colour-coded interface we are served for our convenience, the visual codes that replace knowledge and language. The Zara and McDonald in every Airport and in every shopping centre. The coffee machines, the dead-lifts and leg days and rest days, the swiping left and right, the likes and the emojis. The plastic hair clips and the five pack of socks at the till. The camp-sites are littered, the beaches are littered, we store boxes and boxes of bulk fittings, and replacement parts, multiplicity that we will never need but was too cheap to think, just buy and have it delivered from China.
+</p>
+<p>
+Our language is lost for this globalised world we were sold when we still thought that we count, and then fed to a machine they call intelligence to strip of all wisdom, all subtleties, all nuances. Make it stupid, so we wouldn't need to think. we seem to never have bothered to do that anyway, we seem happier in the abundance of clothing to be chucked in the end of the season, novelties for shedding doubt, new phone, new car, new dog.
+</p>
+<p>
+All this energy and all the wars, and all the damn politics and dragging everyone into this stupid worrying and feeling unsafe, all this for effing chat bots? To ask them to scoure the internet for you? For asking LLMs to do your homework? For asking it to add a moustache to a face in a video? Straighten your hair? We really want to give all the water and energy to a machine that does that? I dread looking at statistics of internet usage and the real tasks LLMs are asked to solve ... actually not dreading, just find it boring.
+</p>
+<p>I found this <a href="https://youtu.be/X19ZRIXOswA" target="_blank">clip of Kate Ireland ranting so much better than I do</a>, but at least we share the sentiment (If you didn't have enough of rants by now...)</p>
+<p>
+And what about <a href="https://youtu.be/aFyEFTaIJ7A" target="_blank">Kate Tempest</a>?
+</p>
+<p>I took some <a href="https://www.adamgefen.com/posts/photography_008/" target="_blank">photos of Sophie researching Dittrichia viscosa</a> ( Altabaca in Spanish, Sticky Fleabane in English... again English won.... ).
+</p>
+<p>
+The fanzine project mentioned in the last newsletter is taking shape. Still as a concept, not printed any yet; I hope to have some news in the next edition.
+</p>
+<p>Meanwhile Robin is offering her calendars for 2027, have a look <a href="https://www.instagram.com/robingefenmakes/" target="_blank">here.</a>
+There is an order form <a href="https://docs.google.com/forms/d/e/1FAIpQLSfrve3rXnNtyC3a1khAjgWks45ipj-9VG-E3PqcZUX62uuYQQ/viewform?fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAadMGj9EW5Pze8BND-npySf8jNqYOLT40YtMBTVT5lmLcwWFYIITDOhXAFeWBw_aem_62fd4Qcz5ZSrxsZCq7Ea1Q" target="_blank">here</a>.</p>
+<p>There is no new piece of writing published for December, I left all that I wrote in the drawer. I guess it is the time of year that collectively we all look back and want something to count and I hope it results in better writing in January.</p>
+<p>The Links in the page will open the relevant pages that complement this newsletter in a separate tab.</p> 
+
+</div>
+
+  
+<link rel="stylesheet" href="../../css/posts.css">
+<link rel="stylesheet" href="../../css/header.css">
+  
+<footer class="wrapper style1 align-center">
+    <div class="inner">
+        <ul class="icons">
+            <li><a target="_blank" href="https://github.com/manandearth/" class="icon brands style2 fa-github"><span class="label">Github</span></a></li>
+            <li><a target="_blank" href="mailto:adamgefen@posteo.net" class="fav icon style2 fa-envelope"><span class="label">Email</span></a></li>
+        </ul>
+        <p> &copy; 2025-2026 <a target="_blank" href="https://github.com/manandearth/">Adam Gefen</a>
+            </p>
+</div>
+</footer>
+
+
+
+
+  
+		
+		</div>
+		
+		
+		
+
+
+
+
+
+
+
+
+
+
+
+<script src='../../js/bundle.min.js'></script>
+
+
+
+	</body>
+</html>

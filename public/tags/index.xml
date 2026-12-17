@@ -7,27 +7,27 @@
     <generator>Hugo</generator>
     <language>en</language>
     <copyright>{year}</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 20:45:23 +0100</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="/tags/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Photography</title>
-      <link>/tags/photography/</link>
-      <pubDate>Tue, 08 Dec 2026 20:45:23 +0100</pubDate>
-      <guid>/tags/photography/</guid>
-      <description></description>
-    </item>
     <item>
       <title>Newsletter</title>
       <link>/tags/newsletter/</link>
-      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <guid>/tags/newsletter/</guid>
       <description></description>
     </item>
     <item>
       <title>Words</title>
       <link>/tags/words/</link>
-      <pubDate>Mon, 02 Nov 2026 12:21:44 +0100</pubDate>
+      <pubDate>Wed, 09 Dec 2026 21:34:04 +0100</pubDate>
       <guid>/tags/words/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Photography</title>
+      <link>/tags/photography/</link>
+      <pubDate>Tue, 08 Dec 2026 20:45:23 +0100</pubDate>
+      <guid>/tags/photography/</guid>
       <description></description>
     </item>
     <item>

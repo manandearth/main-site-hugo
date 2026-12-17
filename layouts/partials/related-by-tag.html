@@ -3,7 +3,7 @@
   {{ $tag := . }}
   {{ $related := where $page.Site.RegularPages "Params.tags" "intersect" (slice $tag) }}
   {{ $related = where $related "Permalink" "ne" $page.Permalink }}
-  {{ $related = first 6 $related.ByDate.Reverse }}
+  {{ $related = first 7 $related.ByDate.Reverse }}
 
   {{ if $related }}
   <section id="more-{{ $tag | urlize }}" class="wrapper style2">
