@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eight-week training planner</title>
+<meta name="claude:search" content="Mobile planner for an eight-week bodyweight strength programme. Enter your benchmark max reps, then see a 56-day calendar of pull, push, dip, leg and mix sessions with computed rep targets, tick off sets, and use stopwatch, rest, EMOM and countdown timers. Similar to a workout tracker or programme calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101417">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{--bg:#f2f3f1;--fg:#101417;--mut:#58626a;--card:#fff;--line:#cfd4d1;--acc:#101417;--onacc:#f2f3f1;
+--pull:#2457c5;--push:#c2410c;--dips:#7c3aed;--lower:#0f7b5f;--mix:#b4234a;--benchmark:#3f4850;
+--head:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Barlow,system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171a;--fg:#eef1ee;--mut:#a3adb3;--card:#1b2226;--line:#2f3a40;--acc:#eef1ee;--onacc:#12171a;
+--pull:#7aa2ff;--push:#ff9a62;--dips:#b69cff;--lower:#4fd1a8;--mix:#ff7a9e;--benchmark:#9aa7b0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12171a;--fg:#eef1ee;--mut:#a3adb3;--card:#1b2226;--line:#2f3a40;--acc:#eef1ee;--onacc:#12171a;
+--pull:#7aa2ff;--push:#ff9a62;--dips:#b69cff;--lower:#4fd1a8;--mix:#ff7a9e;--benchmark:#9aa7b0;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 var(--body)}
+#app{max-width:34rem;margin:0 auto;padding:1rem 1rem 9rem}
+h1{font:700 2.4rem/1 var(--head);margin:.5rem 0 .25rem}
+h2{font:700 1.5rem/1.1 var(--head);margin:0 0 .5rem;display:flex;flex-wrap:wrap;gap:.25rem .75rem;align-items:baseline}
+h2 small{font:400 .9rem var(--body);color:var(--mut)}
+.mut{color:var(--mut)}.note{background:var(--card);border-left:4px solid var(--fg);padding:.5rem .75rem;border-radius:4px}
+.err{color:var(--mix);font-weight:600;min-height:1.2em}
+.grid{display:grid;grid-template-columns:1.2rem repeat(7,1fr);gap:4px;margin:1rem 0}
+.wk{font:600 .9rem var(--head);color:var(--mut);align-self:center}
+.cell{border:2px solid var(--line);border-radius:6px;background:var(--card);padding:.3rem .1rem;min-height:3.6rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:inherit;color:var(--fg)}
+.cell b{font:700 1.1rem var(--head)}.cell span{font-size:.72rem}
+.cell.cardio{opacity:.55;border-style:dashed}
+.cell.today{outline:3px solid var(--fg);outline-offset:1px}
+button.cell{cursor:pointer}
+.t-pull{border-color:var(--pull)}.t-push{border-color:var(--push)}.t-dips{border-color:var(--dips)}
+.t-lower{border-color:var(--lower)}.t-mix{border-color:var(--mix)}.t-benchmark{border-color:var(--benchmark)}
+.t-pull.done{background:var(--pull)}.t-push.done{background:var(--push)}.t-dips.done{background:var(--dips)}
+.t-lower.done{background:var(--lower)}.t-mix.done{background:var(--mix)}.t-benchmark.done{background:var(--benchmark)}
+.done,.done b{color:var(--bg)}
+.btn{display:block;width:100%;margin:.75rem 0;padding:.9rem;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:var(--onacc);font:700 1.2rem var(--head)}
+.btn.ghost{background:transparent;color:var(--fg)}
+.link{background:none;border:0;color:var(--fg);text-decoration:underline;font:inherit;padding:.5rem 0}
+.chip{border:2px solid var(--fg);background:transparent;color:var(--fg);border-radius:999px;padding:.35rem .9rem;margin:.25rem .5rem .25rem 0;font:600 .95rem var(--body)}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem;margin:1rem 0}
+.it{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border-top:1px solid var(--line)}
+.it label{display:flex;gap:.7rem;padding:.7rem 0;flex:1}
+.it input[type=checkbox]{width:1.5rem;height:1.5rem;flex:none;accent-color:var(--fg)}
+.f{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 0;border-top:1px solid var(--line)}
+.f small{display:block;color:var(--mut);font-size:.8rem}
+.f input{width:5.5rem;font:700 1.4rem var(--head);padding:.4rem;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);text-align:center}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.7rem .9rem;margin:1rem 0}
+summary{font:700 1.3rem var(--head)}pre{white-space:pre-wrap;font:inherit;margin:.5rem 0 0}
+#dock{position:fixed;left:0;right:0;bottom:0;background:var(--acc);color:var(--onacc);padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom,0px));display:flex;gap:.6rem;align-items:center;justify-content:space-between}
+#tdisp{font:700 2.6rem/1 var(--head)}#tlab{font-size:.8rem;opacity:.8}
+#dock .btns{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:flex-end}
+#dock button{min-width:2.8rem;min-height:2.6rem;border-radius:8px;border:2px solid var(--onacc);background:transparent;color:var(--onacc);font:600 .95rem var(--body)}
+.f select{font:600 1rem var(--body);padding:.4rem;border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);max-width:11rem}
+textarea{width:100%;min-height:6rem;font:.95rem/1.4 var(--body);padding:.6rem;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+#bk{font:.8rem/1.3 monospace;min-height:9rem}
+a.btn{text-align:center;text-decoration:none}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:.45rem .6rem;border-top:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+:focus-visible{outline:3px solid var(--push);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="dock"><div><div id="tlab">Timer</div><div id="tdisp">0:00</div></div>
+<div class="btns"><button data-sw>Stopwatch</button><button data-cd="30">30s</button><button data-cd="60">1:00</button><button data-cd="90">1:30</button><button data-cd="120">2:00</button><button data-cd="180">3:00</button><button data-stop aria-label="Stop timer">Stop</button></div></div>
+<script>"use strict";(()=>{var _={version:1,name:"BuiltSimple 8-week foundation (reconstructed from one benchmark set)",cycleLengthDays:55,metrics:[{id:"pull",label:"Pull-Ups",variants:["Pull-Ups","Banded Pull-Ups"],cue:"Full hang at the bottom, chin clearly over the bar, no kipping. If banded: thinnest band, aim for 5+ reps, and still enter it in this field."},{id:"push",label:"Push-Ups",variants:["Push-Ups","Elevated Push-Ups"],cue:"Chest to target depth, full lockout, neutral body line. Pick a variation that allows 12-15 reps."},{id:"row",label:"Neutral-Grip Ring Rows",variants:["Neutral-Grip Ring Rows"],cue:"Full hang at the bottom, rings or TRX grips to the body, no kipping. Use a height that allows 15+ reps."},{id:"dip",label:"Dips",variants:["Dips","Band-Supported Dips"],cue:"Clear elbow extension at the top. Use a variation that allows 8-10 reps."},{id:"pike",label:"Pike Push-Ups",variants:["Pike Push-Ups"],cue:"Hips elevated, head lowers under control, full lockout. Scale depth if necessary."},{id:"core",label:"Core (hanging)",variants:["Toes to Bar","Hanging Leg Lifts","Hanging Knee Raises"],cue:"No swinging, controlled lowering, clear range of motion. Use a variation that allows 10+ reps."},{id:"squat",label:"Squats",variants:["Air Squats","Weighted Air Squats"],cue:"Full depth, controlled descent, upright torso, no rushing."},{id:"burpee",label:"Original Burpees (3 min)",variants:["Original Burpees"],cue:"3 minutes of max reps, all-out effort. Tested on the first push day, not on the benchmark day."}],exercises:{pull:{label:"Pull-Up / Banded Pull-Up",metric:"pull"},chin:{label:"Chin-Up / Banded Chin-Up",metric:"pull"},push:{label:"Push-Up / Elevated Push-Up",metric:"push"},narrow:{label:"Narrow-Grip Push-Up",metric:"push"},row_neutral:{label:"Neutral-Grip Ring Row",metric:"row"},row_over:{label:"Overhand-Grip Ring Row",metric:"row"},dip:{label:"Dip / Band-Supported Dip (chest focus)",metric:"dip"},pike:{label:"Pike Push-Up",metric:"pike"},core:{label:"Toes to Bar / Leg Lift / Knee Raise",metric:"core"},side_lift:{label:"Hanging Side Lift",metric:"core"},squat:{label:"Air Squat / Weighted Squat",metric:"squat"},lunge:{label:"Reverse Lunge / Weighted Lunge",metric:"squat"},bulgarian:{label:"Bulgarian Split Squat",metric:"squat"},burpee:{label:"Original Burpee",metric:"burpee"},rdl:{label:"Banded Romanian Deadlift",metric:null},shrug:{label:"Banded Shrug",metric:null},hipthrust:{label:"Hip Thrust",metric:null},wallsit:{label:"Wall-Sit",metric:null},curl:{label:"Banded Hammer Curl",metric:null},facepull:{label:"Banded / Ring Face-Pull",metric:null},yraise:{label:"Ring Y-Raise",metric:null},dip_hold:{label:"90-degree Dip Hold",metric:null},lsit:{label:"L-Sit",metric:null},sideplank:{label:"Side Plank",metric:null},deadhang:{label:"Inactive Dead Hang",metric:null},deadhang_single:{label:"Single-Arm Dead Hang",metric:null}},warmups:[{id:"113c38ad",forTypes:["benchmark"],text:`Benchmark warmup:
+Goal: Full-body activation without fatigue before higher-intensity sessions.
+Total time: 6\u20138 minutes
+1. Jumping Jacks
+2x 45 seconds
+30 seconds rest
+Light and rhythmic.
+2. Scapular Pull-Ups
+2-3 \xD7 4-8 reps
+30 seconds rest
+Controlled activation. Go more and more explosive each round.
+3. Elevated Push-Ups (Easy)
+2-3 \xD7 4-8 reps
+30 seconds rest
+Submaximal feeling, no fatique building please. Go more and more explosive each round.
+4. Bodyweight Squats
+2 \xD7 10-15 reps
+30 seconds rest
+Controlled reps. Go more and more explosive each round.
+5. Optional extra:
+Light rope skipping for 120 seconds or Original Burpees (slow tempo).
+\u2192 Then begin your Benchmark-Workout.
+Why it works:
+Raises heart rate slightly, activates all major movement patterns, and keeps you fresh.`},{id:"be8e5a46",forTypes:["pull"],text:`Pull focus day warmup:
+1. Arm Circles + Burpees
+10 Original Burpees
+10 forward circles
+10 backward circles
+2 rounds
+Controlled, not rushed.
+2. Scapula Pull-Ups
+2 \xD7 8 reps
+30 seconds rest
+Only move the shoulder blades.
+No elbow bending.
+3. Dead Hang (Passive \u2192 Active)
+20 seconds passive
+10 seconds active
+30 seconds rest
+2 rounds
+Switch from relaxed shoulders to engaged shoulders.
+4. Overhand Ring Rows (Easy High Angle)
+2 \xD7 6\u201310 reps
+30 seconds rest
+Controlled tempo.
+Not close to failure.
+5. Hollow Body Hold
+2 \xD7 20 seconds
+Focus on tension.
+6. (Optional) Pull-Up
+Perform 4 sets of 1 really explosive Pull-Up to active fast-twitch muscle fibre with around 30 seconds of rest in between sets.
+\u2192 Then move into your key session.
+Why it works:
+It prepares scapular stability, grip strength, and core tension without fatigue.`},{id:"02b18bb5",forTypes:["push"],text:`Push focus day warm up:
+Goal: Prepare shoulders, elbows, and anterior chain for pressin
+Total time: 6\u20138 minutes
+1. Shoulder Circles
+30 each direction
+Smooth and controlled.
+2. Scapula Push-Ups
+2 \xD7 10 reps
+30 seconds rest
+Only move shoulder blades.
+Keep arms straight.
+3. Straight Arm Plank Hold
+2 \xD7 30 seconds
+30 seconds rest
+Focus on shoulder engagement.
+4. Elevated Push-Ups (Easy Variation)
+2 \xD7 6\u201310 reps
+30 seconds rest
+Not hard. Just activation.
+5. Plank
+2 \xD7 30 seconds
+30 seconds rest
+Brace lightly.
+No shaking.
+\u2192 Then begin your main session.
+Why it works:
+It stabilizes shoulders, activates triceps, and prepares the core without draining energy.`},{id:"8d50bdf0",forTypes:["lower"],text:`Lower body focus warmup:
+Goal: Activate hips, glutes, knees, and prepare for lower-body loading.
+Total time: 7\u20139 minutes
+1. Wall-Sit
+30 seconds hold
+30 seconds rest
+2 rounds
+2. Bodyweight Squats
+3 \xD7 10 reps
+30 seconds rest
+Slow descent.
+Full depth if possible.
+3. Hip-Thrust
+2 \xD7 10 reps
+30 seconds rest
+Pause briefly at the top.
+4. Reverse Lunges
+2 \xD7 10 per side
+30 seconds rest
+Controlled and balanced.
+5. Deep Squat Position Hold (Just go into the Squat and sit there)
+20 seconds
+20 seconds rest
+Stay relaxed but stable.
+\u2192 Then move into your key lower-body session.
+Why it works:
+Hips are open, glutes activated, knees stabilized.`},{id:"2b8c582b",forTypes:["pull"],text:`Pull, warmup:
+1. Arm Circles + Burpees
+10 Original Burpees
+10 forward circles
+10 backward circles
+2 rounds
+Controlled, not rushed.
+2. Scapula Pull-Ups
+2 \xD7 8 reps
+30 seconds rest
+Only move the shoulder blades.
+No elbow bending.
+3. Dead Hang (Passive \u2192 Active)
+20 seconds passive
+10 seconds active
+30 seconds rest
+2 rounds
+Switch from relaxed shoulders to engaged shoulders.
+4. Overhand Ring Rows (Easy High Angle)
+2 \xD7 6\u201310 reps
+30 seconds rest
+Controlled tempo.
+Not close to failure.
+5. Hollow Body Hold
+2 \xD7 20 seconds
+Focus on tension.
+6. (Optional) Pull-Up
+Perform 4 sets of 1 really explosive Pull-Up to active fast-twitch muscle fibre with around 30 seconds of rest in between sets.
+\u2192 Then move into your key session.
+Why it works:
+It prepares scapular stability, grip strength, and core tension without fatigue.`},{id:"65c2b533",forTypes:["dips"],text:`Dip focus warmup:
+Goal: Prepare shoulders, elbows, and anterior chain for pressin
+Total time: 6\u20138 minutes
+1. Shoulder Circles
+30 each direction
+Smooth and controlled.
+2. Scapula Dips
+2 \xD7 10 reps
+30 seconds rest
+Only move shoulder blades.
+Keep arms straight.
+3. Banded Shoulder Rotations
+2 \xD7 6 per Arm
+no rest, just alternate arms
+Focus on shoulder engagement and a strong shoulder stretch.
+4. 90 Degree Dip Position Hold
+2 \xD7 15 seconds + 1-3 dips
+60 seconds rest
+Not hard. Just activation.
+5. Straight Arm Plank Hold
+2 \xD7 30 seconds
+30 seconds rest
+Brace lightly.
+No shaking.
+\u2192 Then begin your main session.
+Why it works:
+It stabilizes shoulders, activates triceps and shoulders, and prepares the core without draining energy.`},{id:"3f93a550",forTypes:["mix"],text:`Mix day warmup:
+Goal: Full-body activation without fatigue before higher-intensity sessions.
+Total time: 6\u20138 minutes
+1. Jumping Jacks
+2x 45 seconds
+30 seconds rest
+Light and rhythmic.
+2. Scapula Pull-Ups
+2 \xD7 8 reps
+30 seconds rest
+Controlled activation.
+3. Elevated Push-Ups (Easy)
+2 \xD7 6-10 reps
+30 seconds rest
+Submaximal.
+4. Bodyweight Squats
+2 \xD7 10 reps
+30 seconds rest
+Controlled.
+5. Optional:
+Light rope skipping for 120 seconds or Original Burpees (slow tempo).
+\u2192 Then begin your foundation hero session, let\xB4s sweat and let\xB4s have some fun!
+Why it works:
+Raises heart rate slightly, activates all major movement patterns, and keeps you fresh.`},{id:"68870dc4",forTypes:["lower"],text:`Lower body warmup:
+Goal: Activate hips, glutes, knees, and prepare for lower-body loading.
+Total time: 7\u20139 minutes
+1. Wall-Sit
+30 seconds hold
+30 seconds rest
+2 rounds
+2. Bodyweight Squats
+3 \xD7 10 reps
+30 seconds rest
+Slow descent.
+Full depth if possible.
+3. Hip-Thrust
+2 \xD7 10 reps
+30 seconds rest
+Pause briefly at the top.
+4. Reverse Lunges
+2 \xD7 10 per side
+30 seconds rest
+Controlled and balanced.
+5. Deep Squat Position Hold (Just go into the Squat and sit there)
+20 seconds
+20 seconds rest
+Stay relaxed but stable.
+\u2192 Then move into your key lower-body session.
+Why it works:
+Hips are open, glutes activated, knees stabilized.`},{id:"eec68f3c",forTypes:["pull"],text:`1. Arm Circles + Burpees
+10 Original Burpees
+10 forward circles
+10 backward circles
+2 rounds
+Controlled, not rushed.
+2. Scapula Pull-Ups
+2 \xD7 8 reps
+30 seconds rest
+Only move the shoulder blades.
+No elbow bending.
+3. Dead Hang (Passive \u2192 Active)
+20 seconds passive
+10 seconds active
+30 seconds rest
+2 rounds
+Switch from relaxed shoulders to engaged shoulders.
+4. Overhand Ring Rows (Easy High Angle)
+2 \xD7 6\u201310 reps
+30 seconds rest
+Controlled tempo.
+Not close to failure.
+5. Hollow Body Hold
+2 \xD7 20 seconds
+Focus on tension.
+6. (Optional) Pull-Up
+Perform 4 sets of 1 really explosive Pull-Up to active fast-twitch muscle fibre with around 30 seconds of rest in between sets.
+\u2192 Then move into your key session.
+Why it works:
+It prepares scapular stability, grip strength, and core tension without fatigue.`},{id:"02c6a6ed",forTypes:["push"],text:`Goal: Prepare shoulders, elbows, and anterior chain for pressin
+Total time: 6\u20138 minutes
+1. Shoulder Circles
+30 each direction
+Smooth and controlled.
+2. Scapula Push-Ups
+2 \xD7 10 reps
+30 seconds rest
+Only move shoulder blades.
+Keep arms straight.
+3. Straight Arm Plank Hold
+2 \xD7 30 seconds
+30 seconds rest
+Focus on shoulder engagement.
+4. Elevated Push-Ups (Easy Variation)
+2 \xD7 6\u201310 reps
+30 seconds rest
+Not hard. Just activation.
+5. Plank
+2 \xD7 30 seconds
+30 seconds rest
+Brace lightly.
+No shaking.
+\u2192 Then begin your main session.
+Why it works:
+It stabilizes shoulders, activates triceps, and prepares the core without draining energy.`},{id:"6431ab8f",forTypes:["lower"],text:`Goal: Activate hips, glutes, knees, and prepare for lower-body loading.
+Total time: 7\u20139 minutes
+1. Wall-Sit
+30 seconds hold
+30 seconds rest
+2 rounds
+2. Bodyweight Squats
+3 \xD7 10 reps
+30 seconds rest
+Slow descent.
+Full depth if possible.
+3. Hip-Thrust
+2 \xD7 10 reps
+30 seconds rest
+Pause briefly at the top.
+4. Reverse Lunges
+2 \xD7 10 per side
+30 seconds rest
+Controlled and balanced.
+5. Deep Squat Position Hold (Just go into the Squat and sit there)
+20 seconds
+20 seconds rest
+Stay relaxed but stable.
+\u2192 Then move into your key lower-body session.
+Why it works:
+Hips are open, glutes activated, knees stabilized.`},{id:"cf72b717",forTypes:["dips"],text:`Goal: Prepare shoulders, elbows, and anterior chain for pressin
+Total time: 6\u20138 minutes
+1. Shoulder Circles
+30 each direction
+Smooth and controlled.
+2. Scapula Dips
+2 \xD7 10 reps
+30 seconds rest
+Only move shoulder blades.
+Keep arms straight.
+3. Banded Shoulder Rotations
+2 \xD7 6 per Arm
+no rest, just alternate arms
+Focus on shoulder engagement and a strong shoulder stretch.
+4. 90 Degree Dip Position Hold
+2 \xD7 15 seconds + 1-3 dips
+60 seconds rest
+Not hard. Just activation.
+5. Straight Arm Plank Hold
+2 \xD7 30 seconds
+30 seconds rest
+Brace lightly.
+No shaking.
+\u2192 Then begin your main session.
+Why it works:
+It stabilizes shoulders, activates triceps and shoulders, and prepares the core without draining energy.`},{id:"bbf89024",forTypes:["mix"],text:`Goal: Full-body activation without fatigue before higher-intensity sessions.
+Total time: 6\u20138 minutes
+1. Jumping Jacks
+2x 45 seconds
+30 seconds rest
+Light and rhythmic.
+2. Scapula Pull-Ups
+2 \xD7 8 reps
+30 seconds rest
+Controlled activation.
+3. Elevated Push-Ups (Easy)
+2 \xD7 6-10 reps
+30 seconds rest
+Submaximal.
+4. Bodyweight Squats
+2 \xD7 10 reps
+30 seconds rest
+Controlled.
+5. Optional:
+Light rope skipping for 120 seconds or Original Burpees (slow tempo).
+\u2192 Then begin your foundation hero session, let\xB4s sweat and let\xB4s have some fun!
+Why it works:
+Raises heart rate slightly, activates all major movement patterns, and keeps you fresh.`}],rules:{emomMinReps:3,emomMinRepsNote:"Fewer than 3 reps in an EMOM minute: do 3 reps spread across the minute.",pullZeroOneRule:{maxAtOrBelow:1,sets:4,reps:"1-2",note:"If your pull-up max is 0-1 (unassisted), do 4 sets of 1-2 reps for the whole programme and collect 6-10 reps per session, or use the banded variation."}},sessions:[{id:"w1d1",week:1,day:1,dayOfCycle:1,warmup:"113c38ad",type:"benchmark",title:"Benchmark test",blocks:[{kind:"text",title:"Instructions",text:"Benchmark day: one maximum clean set per test, full range of motion, no kipping, no momentum. Rest 3-5 minutes between tests. Enter standard-field numbers even if you used an assisted variation, and keep the same variation for the whole 8-week block."}],tests:["pull","push","row","dip","pike","core","squat"]},{id:"w1d3",week:1,day:3,dayOfCycle:3,warmup:"be8e5a46",type:"pull",title:"Pull focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"pull",sets:4,reps:{pct:.65}}]},{kind:"circuit",title:"Volume circuit",rounds:"3-5",items:[{ex:"push",group:"B1",reps:{pct:.4}},{ex:"row_over",group:"B1",reps:{pct:.4}},{ex:"core",group:"B2",reps:{pct:.4}},{ex:"squat",group:"B2",reps:{pct:.4}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang",secs:120}]}]},{id:"w1d5",week:1,day:5,dayOfCycle:5,warmup:"02b18bb5",type:"push",title:"Push focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"push",sets:4,reps:{pct:.65}}]},{kind:"emom_rotation",title:"Volume EMOM",minutes:"24-42",everyMin:1,items:[{ex:"pull",slot:1,reps:{pct:.1}},{ex:"bulgarian",side:"left",slot:2,reps:{pct:.1}},{ex:"bulgarian",side:"right",slot:3,reps:{pct:.1}},{ex:"core",slot:4,reps:{pct:.3}},{ex:"pike",slot:5,reps:{pct:.25}},{ex:"shrug",reps:15,slot:6}]},{kind:"benchmark_test",title:"Finisher: benchmark burpees",metric:"burpee",minutes:3,text:"3 minutes of max-rep Original Burpees, all-out effort. Record the score as your burpee benchmark."}],records:["burpee"]},{id:"w1d7",week:1,day:7,dayOfCycle:7,warmup:"8d50bdf0",type:"lower",title:"Lower body focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"squat",sets:1,reps:{pct:.85}},{ex:"squat",sets:2,reps:{pct:.575}}]},{kind:"ladder",title:"Ladders",items:[{ex:"row_neutral",restSec:60,group:"row_neutral",reps:{pct:.75}},{ex:"row_neutral",restSec:60,group:"row_neutral",reps:{pct:.6}},{ex:"row_neutral",restSec:60,group:"row_neutral",reps:{pct:.4}},{ex:"row_neutral",restSec:120,group:"row_neutral",reps:{pct:.25}},{ex:"dip",restSec:60,group:"dip",reps:{pct:.8}},{ex:"dip",restSec:60,group:"dip",reps:{pct:.6}},{ex:"dip",restSec:60,group:"dip",reps:{pct:.4}},{ex:"dip",restSec:120,group:"dip",reps:{pct:.2}},{ex:"rdl",reps:30,restSec:60,group:"rdl"},{ex:"rdl",reps:20,restSec:60,group:"rdl"},{ex:"rdl",reps:15,restSec:60,group:"rdl"},{ex:"rdl",reps:10,restSec:120,group:"rdl"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.3}},{ex:"wallsit",secs:30,group:"burpee-wallsit"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.225}},{ex:"wallsit",secs:30,group:"burpee-wallsit"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.2}},{ex:"wallsit",secs:30,group:"burpee-wallsit"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.15}}]}]},{id:"w2d2",week:2,day:2,dayOfCycle:9,warmup:"2b8c582b",type:"pull",title:"Pull focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"pull",sets:1,reps:{pct:.65}},{ex:"pull",sets:3,reps:{pct:.35}}]},{kind:"circuit",title:"Volume circuit",rounds:"4-6",items:[{ex:"push",group:"B1",reps:{pct:.4}},{ex:"row_neutral",group:"B1",reps:{pct:.4}},{ex:"core",group:"B2",reps:{pct:.4}},{ex:"lunge",group:"B2",reps:{pct:.425}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang",secs:150}]}]},{id:"w2d4",week:2,day:4,dayOfCycle:11,warmup:"65c2b533",type:"dips",title:"Dip focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"dip",sets:4,reps:{pct:.6}}]},{kind:"emom_rotation",title:"Volume EMOM",minutes:"24-42",everyMin:1,items:[{ex:"chin",slot:1,reps:{pct:.1}},{ex:"bulgarian",side:"left",slot:2,reps:{pct:.15}},{ex:"bulgarian",side:"right",slot:3,reps:{pct:.15}},{ex:"side_lift",slot:4,reps:{pct:.4}},{ex:"pike",slot:5,reps:{pct:.4}},{ex:"dip_hold",secs:"15-25",slot:6}]}]},{id:"w2d6",week:2,day:6,dayOfCycle:13,warmup:"3f93a550",type:"mix",title:"Mix day",blocks:[{kind:"for_time",title:"For time (finish each movement before the next)",items:[{ex:"pull",reps:{pct:4}},{ex:"push",reps:{pct:4}},{ex:"row_neutral",reps:{pct:3}},{ex:"dip",reps:{pct:3.4}},{ex:"squat",reps:{pct:3.5}},{ex:"burpee",reps:50}]}]},{id:"w3d1",week:3,day:1,dayOfCycle:15,warmup:"68870dc4",type:"lower",title:"Lower body focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"squat",sets:1,reps:{pct:.85}},{ex:"squat",sets:2,reps:{pct:.6}}]},{kind:"ladder",title:"Ladders",items:[{ex:"row_neutral",restSec:60,group:"row_neutral",reps:{pct:.75}},{ex:"row_neutral",restSec:60,group:"row_neutral",reps:{pct:.75}},{ex:"row_neutral",restSec:60,group:"row_neutral",reps:{pct:.6}},{ex:"row_neutral",restSec:120,group:"row_neutral",reps:{pct:.4}},{ex:"dip",restSec:60,group:"dip",reps:{pct:.8}},{ex:"dip",restSec:60,group:"dip",reps:{pct:.6}},{ex:"dip",restSec:60,group:"dip",reps:{pct:.4}},{ex:"dip",restSec:120,group:"dip",reps:{pct:.4}},{ex:"rdl",reps:40,restSec:60,group:"rdl"},{ex:"rdl",reps:30,restSec:60,group:"rdl"},{ex:"rdl",reps:25,restSec:60,group:"rdl"},{ex:"rdl",reps:20,restSec:120,group:"rdl"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.35}},{ex:"wallsit",secs:30,group:"burpee-wallsit"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.3}},{ex:"wallsit",secs:30,group:"burpee-wallsit"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.225}}]}]},{id:"w3d3",week:3,day:3,dayOfCycle:17,warmup:"eec68f3c",type:"pull",title:"Pull focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"pull",sets:1,reps:{pct:.65}},{ex:"pull",sets:2,reps:{pct:.65}},{ex:"pull",sets:1,reps:{pct:.35}}]},{kind:"circuit",title:"Volume circuit",rounds:"5-8",items:[{ex:"push",group:"B1",reps:{pct:.35}},{ex:"row_over",group:"B1",reps:{pct:.25}},{ex:"core",group:"B2",reps:{pct:.3}},{ex:"lunge",group:"B2",reps:{pct:.35}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang",secs:180}]}]},{id:"w3d5",week:3,day:5,dayOfCycle:19,warmup:"02c6a6ed",type:"push",title:"Push focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"push",sets:1,reps:{pct:1}},{ex:"push",sets:2,reps:{pct:.65}}]},{kind:"emom_rotation",title:"Volume EMOM",minutes:"25-40",everyMin:1,items:[{ex:"pull",slot:1,reps:{pct:.1}},{ex:"wallsit",secs:30,slot:2},{ex:"core",slot:3,reps:{pct:.3}},{ex:"pike",slot:4,reps:{pct:.25}},{ex:"shrug",reps:20,slot:5}]},{kind:"finisher",title:"Finisher",optional:!0,items:[{ex:"curl",reps:50},{ex:"facepull",reps:50}]}]},{id:"w3d7",week:3,day:7,dayOfCycle:21,warmup:"6431ab8f",type:"lower",title:"Lower body focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"squat",sets:4,reps:{pct:.725}}]},{kind:"amrap",title:"AMRAP",minutes:25,items:[{ex:"row_neutral",reps:{pct:.25}},{ex:"dip",reps:{pct:.2}},{ex:"rdl",reps:20},{ex:"wallsit",secs:30},{ex:"burpee",reps:{pct:.2}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang_single",secs:120}]}]},{id:"w4d2",week:4,day:2,dayOfCycle:23,warmup:"eec68f3c",type:"pull",title:"Pull focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"pull",sets:1,reps:{pct:.65}},{ex:"pull",sets:3,reps:{pct:.35}},{ex:"pull",sets:1,reps:{pct:.35}}]},{kind:"emom_sequence",title:"Volume EMOM",items:[{ex:"push",everyMin:1,forMin:10,reps:{pct:.15}},{ex:"row_over",everyMin:1,forMin:10,reps:{pct:.1}},{ex:"core",everyMin:1,forMin:5,reps:{pct:.4}},{ex:"squat",everyMin:2,forMin:6,reps:{pct:.5}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang",secs:210}]}]},{id:"w4d4",week:4,day:4,dayOfCycle:25,warmup:"cf72b717",type:"dips",title:"Dip focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"dip",sets:1,reps:{pct:.8}},{ex:"dip",sets:1,reps:{pct:.8}},{ex:"dip",sets:1,reps:{pct:.6}}]},{kind:"emom_rotation",title:"Volume EMOM",minutes:"24-42",everyMin:1,items:[{ex:"chin",slot:1,reps:{pct:.1}},{ex:"bulgarian",side:"left",slot:2,reps:{pct:.1}},{ex:"bulgarian",side:"right",slot:3,reps:{pct:.1}},{ex:"lsit",secs:"20-30",note:"or 6-8 per side leg-lifts in the L-Sit position",slot:4},{ex:"pike",slot:5,reps:{pct:.25}},{ex:"dip_hold",secs:"15-25",slot:6}]},{kind:"finisher",title:"Finisher",optional:!1,items:[{ex:"yraise",reps:50},{ex:"curl",reps:50}]}]},{id:"w4d6",week:4,day:6,dayOfCycle:27,warmup:"bbf89024",type:"mix",title:"Mix day",blocks:[{kind:"for_time",title:"Workout 1 (for time)",items:[{ex:"pull",reps:{pct:4}},{ex:"push",reps:{pct:4}},{ex:"row_neutral",reps:{pct:4}}]},{kind:"rest",title:"Rest",text:"Rest 5 full minutes.",secs:300},{kind:"for_time",title:"Workout 2 (for time)",items:[{ex:"dip",reps:{pct:3}},{ex:"squat",reps:{pct:4.5}}]},{kind:"rest",title:"Rest",text:"Rest 5 full minutes.",secs:300},{kind:"text",title:"Acc-work",text:"EMOM 10: even minutes 15 s halfway hold on pull-up; odd minutes 15 s chin-over-bar hold.",timer:{everyMin:1,forMin:10}}]},{id:"w5d1",week:5,day:1,dayOfCycle:29,warmup:"eec68f3c",type:"pull",title:"Pull focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"pull",sets:1,reps:{pct:1}},{ex:"pull",sets:1,reps:{pct:.65}},{ex:"pull",sets:2,reps:{pct:.35}}]},{kind:"emom_sequence",title:"Volume EMOM",items:[{ex:"push",everyMin:1,forMin:10,reps:{pct:.35}},{ex:"row_over",everyMin:1,forMin:10,reps:{pct:.25}},{ex:"core",everyMin:1,forMin:5,reps:{pct:.5}},{ex:"squat",everyMin:2,forMin:10,reps:{pct:.575}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang",secs:240}]}]},{id:"w5d3",week:5,day:3,dayOfCycle:31,warmup:"02c6a6ed",type:"push",title:"Push focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"push",sets:1,reps:{pct:1}},{ex:"push",sets:2,reps:{pct:.75}}]},{kind:"emom_rotation",title:"Volume EMOM",minutes:"25-40",everyMin:1,items:[{ex:"pull",slot:1,reps:{pct:.1}},{ex:"wallsit",secs:35,slot:2},{ex:"core",slot:3,reps:{pct:.3}},{ex:"pike",slot:4,reps:{pct:.25}},{ex:"shrug",reps:"20-25",slot:5}]},{kind:"finisher",title:"Finisher",optional:!1,items:[{ex:"curl",reps:60},{ex:"facepull",reps:60}]}]},{id:"w5d5",week:5,day:5,dayOfCycle:33,warmup:"6431ab8f",type:"lower",title:"Lower body focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"squat",sets:1,reps:{pct:.75}},{ex:"squat",sets:2,reps:{pct:.6}}]},{kind:"ladder",title:"Ladders",items:[{ex:"row_neutral",restSec:60,group:"row_neutral",reps:{pct:.75}},{ex:"row_neutral",restSec:60,group:"row_neutral",reps:{pct:.6}},{ex:"row_neutral",restSec:60,group:"row_neutral",reps:{pct:.4}},{ex:"row_neutral",restSec:120,group:"row_neutral",reps:{pct:.25}},{ex:"dip",restSec:60,group:"dip",reps:{pct:.6}},{ex:"dip",restSec:60,group:"dip",reps:{pct:.4}},{ex:"dip",restSec:60,group:"dip",reps:{pct:.4}},{ex:"dip",restSec:120,group:"dip",reps:{pct:.2}},{ex:"rdl",reps:50,restSec:60,group:"rdl"},{ex:"rdl",reps:40,restSec:60,group:"rdl"},{ex:"rdl",reps:30,restSec:60,group:"rdl"},{ex:"rdl",reps:20,restSec:120,group:"rdl"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.375}},{ex:"wallsit",secs:40,group:"burpee-wallsit"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.35}},{ex:"wallsit",secs:40,group:"burpee-wallsit"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.225}},{ex:"wallsit",secs:40,group:"burpee-wallsit"},{ex:"burpee",group:"burpee-wallsit",reps:{pct:.2}}]}]},{id:"w5d7",week:5,day:7,dayOfCycle:35,warmup:"cf72b717",type:"dips",title:"Dip focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"dip",sets:1,reps:{pct:.8}},{ex:"dip",sets:1,reps:{pct:.6}},{ex:"dip",sets:1,reps:{pct:.4}}]},{kind:"emom_rotation",title:"Volume EMOM",minutes:"25-40",everyMin:1,items:[{ex:"chin",slot:1,reps:{pct:.1}},{ex:"lunge",per:"leg",slot:2,reps:{pct:.2}},{ex:"lsit",secs:"20-30",note:"or 6-8 per side leg-lifts in the L-Sit position",slot:3},{ex:"pike",slot:4,reps:{pct:.4}},{ex:"dip_hold",secs:"15-25",slot:5}]},{kind:"finisher",title:"Finisher",optional:!1,items:[{ex:"yraise",reps:60},{ex:"curl",reps:60}]}]},{id:"w6d2",week:6,day:2,dayOfCycle:37,warmup:"eec68f3c",type:"pull",title:"Pull focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"pull",sets:1,reps:{pct:1}},{ex:"pull",sets:1,reps:{pct:.65}},{ex:"pull",sets:2,reps:{pct:.35}}]},{kind:"emom_sequence",title:"Volume EMOM",items:[{ex:"push",everyMin:1,forMin:"10-12",reps:{pct:.35}},{ex:"row_over",everyMin:1,forMin:"10-12",reps:{pct:.25}},{ex:"core",everyMin:1,forMin:7,reps:{pct:.5}},{ex:"squat",everyMin:2,forMin:10,reps:{pct:.7}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang",secs:240}]}]},{id:"w6d4",week:6,day:4,dayOfCycle:39,warmup:"02c6a6ed",type:"push",title:"Push focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"push",sets:1,reps:{pct:1}},{ex:"push",sets:2,reps:{pct:.85}}]},{kind:"emom_rotation",title:"Volume EMOM",minutes:"25-40",everyMin:1,items:[{ex:"pull",slot:1,reps:{pct:.35}},{ex:"narrow",slot:2,reps:{pct:.25}},{ex:"sideplank",secs:20,per:"side",slot:3},{ex:"pike",slot:4,reps:{pct:.4}},{ex:"shrug",reps:"20-25",slot:5}]},{kind:"finisher",title:"Finisher",optional:!1,items:[{ex:"curl",reps:60},{ex:"facepull",reps:60}]}]},{id:"w6d6",week:6,day:6,dayOfCycle:41,warmup:"bbf89024",type:"mix",title:"Mix day",blocks:[{kind:"for_time",title:"Workout 1: 10 rounds for time",items:[{ex:"pull",reps:{pct:.1}},{ex:"push",reps:{pct:.25}}],rounds:10},{kind:"rest",title:"Rest",text:"Rest 5-10 full minutes.",secs:300},{kind:"for_time",title:"Workout 2: 3 rounds",items:[{ex:"dip",reps:{pct:.8}},{ex:"squat",reps:{pct:.75}}],rounds:3,note:"Sets must be unbroken: no stopping and no leaving the bar on the dips."},{kind:"rest",title:"Rest",text:"Rest 5 full minutes.",secs:300},{kind:"text",title:"Acc-work",text:"EMOM 10: even minutes 15 s halfway hold on pull-up; odd minutes 15 s chin-over-bar hold.",timer:{everyMin:1,forMin:10}},{kind:"finisher",title:"Finisher",optional:!1,items:[{ex:"facepull",reps:100}]}]},{id:"w7d1",week:7,day:1,dayOfCycle:43,warmup:"6431ab8f",type:"lower",title:"Lower body focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"squat",sets:1,reps:{pct:1}},{ex:"squat",sets:2,reps:{pct:.85}}]},{kind:"amrap",title:"AMRAP",minutes:30,items:[{ex:"row_neutral",reps:{pct:.5}},{ex:"dip",reps:{pct:.4}},{ex:"rdl",reps:"25-30"},{ex:"hipthrust",reps:"25-30"},{ex:"burpee",reps:{pct:.225}}]}]},{id:"w7d3",week:7,day:3,dayOfCycle:45,warmup:"eec68f3c",type:"pull",title:"Pull focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"pull",sets:1,reps:{pct:1}},{ex:"pull",sets:1,reps:{pct:.65}},{ex:"pull",sets:2,reps:{pct:.35}}]},{kind:"emom_sequence",title:"Volume EMOM",items:[{ex:"push",everyMin:1,forMin:5,reps:{pct:.35}},{ex:"push",everyMin:1,forMin:5,reps:{pct:.25}},{ex:"row_over",everyMin:1,forMin:5,reps:{pct:.4}},{ex:"row_over",everyMin:1,forMin:5,reps:{pct:.25}},{ex:"core",everyMin:1,forMin:8,reps:{pct:.6}},{ex:"squat",everyMin:2,forMin:10,reps:{pct:.7}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang",secs:240}]}]},{id:"w7d5",week:7,day:5,dayOfCycle:47,warmup:"cf72b717",type:"dips",title:"Dip focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"dip",sets:1,reps:{pct:1}},{ex:"dip",sets:1,reps:{pct:.8}},{ex:"dip",sets:1,reps:{pct:.6}}]},{kind:"emom_rotation",title:"Volume EMOM",minutes:"30-40",everyMin:2,items:[{ex:"chin",slot:"1-2",reps:{pct:.35}},{ex:"lunge",per:"leg",slot:"3-4",reps:{pct:.25}},{ex:"lsit",secs:"30-40",note:"or 8-12 per side leg-lifts in the L-Sit position",slot:"5-6"},{ex:"pike",slot:"7-8",reps:{pct:.5}},{ex:"dip_hold",secs:"15-25",slot:"9-10"},{ex:"push",note:"after the dip hold",slot:"9-10",reps:{pct:.4}}]},{kind:"finisher",title:"Finisher",optional:!1,items:[{ex:"yraise",reps:60},{ex:"curl",reps:60}]}]},{id:"w7d7",week:7,day:7,dayOfCycle:49,warmup:"eec68f3c",type:"pull",title:"Pull focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"pull",sets:1,reps:{pct:1}},{ex:"pull",sets:1,reps:{pct:.65}},{ex:"pull",sets:1,reps:{pct:.65}}]},{kind:"emom_sequence",title:"Volume EMOM",items:[{ex:"push",everyMin:1,forMin:5,reps:{pct:.4}},{ex:"push",everyMin:1,forMin:5,reps:{pct:.25}},{ex:"row_over",everyMin:1,forMin:5,reps:{pct:.4}},{ex:"row_over",everyMin:1,forMin:5,reps:{pct:.25}},{ex:"core",everyMin:1,forMin:6,reps:{pct:.7}},{ex:"squat",everyMin:2,forMin:10,reps:{pct:.725}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang",secs:240}]}]},{id:"w8d2",week:8,day:2,dayOfCycle:51,warmup:"02c6a6ed",type:"push",title:"Push focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"push",sets:1,reps:{pct:1}},{ex:"push",sets:1,reps:{pct:.85}}]},{kind:"straight_sets",title:"Volume",items:[{ex:"pull",sets:3,restSec:90,reps:{pct:.65}},{ex:"narrow",sets:3,restSec:90,reps:{pct:.75}},{ex:"pike",sets:2,restSec:90,reps:{pct:.75}}]},{kind:"finisher",title:"Finisher",optional:!1,items:[{ex:"curl",reps:60},{ex:"facepull",reps:60},{ex:"shrug",reps:60}]}]},{id:"w8d4",week:8,day:4,dayOfCycle:53,warmup:"eec68f3c",type:"pull",title:"Pull focus",blocks:[{kind:"sets",title:"Main movement",items:[{ex:"pull",sets:2,reps:{pct:.35}}]},{kind:"emom_sequence",title:"Volume EMOM",items:[{ex:"push",everyMin:1,forMin:5,reps:{pct:.35}},{ex:"row_over",everyMin:1,forMin:5,reps:{pct:.4}},{ex:"core",everyMin:1,forMin:5,reps:{pct:.5}},{ex:"squat",everyMin:2,forMin:5,reps:{pct:.5}}]},{kind:"accumulate",title:"Accumulate",items:[{ex:"deadhang",secs:120}]}]}]};var I=["pull","push","row","dip","pike","core","squat"];function N(s){return Math.floor(s+.5+1e-9)}function D(s,t=I){let e=[];for(let n of t){let r=s[n];r==null?e.push(`${n}: missing`):Number.isInteger(r)?r<0?e.push(`${n}: cannot be negative`):r>500&&e.push(`${n}: ${r} looks like a typo`):e.push(`${n}: must be a whole number`)}return e}function F(s){return typeof s.reps=="object"&&s.reps!==null&&"pct"in s.reps}function W(s,t,e){if(F(t)){let n=s.exercises[t.ex]?.metric;if(!n)throw new Error(`Scaled item "${t.ex}" has no metric`);return{...t,reps:N(t.reps.pct*e[n]),scaled:!0}}return{...t,reps:t.reps,scaled:!1}}function E(s,t,e){let n=[],{emomMinReps:r,emomMinRepsNote:a,pullZeroOneRule:i}=s.rules,d=t.blocks.map(c=>{let h=c.items?.map(g=>W(s,g,e));if(h&&(c.kind==="emom_rotation"||c.kind==="emom_sequence")){let g=!1;h=h.map(f=>f.scaled&&typeof f.reps=="number"&&f.reps<r?(g=!0,{...f,effectiveReps:r}):f),g&&n.push(a)}return h&&c.kind==="sets"&&e.pull<=i.maxAtOrBelow&&h.findIndex(f=>f.ex==="pull")>=0&&(h=[{ex:"pull",sets:i.sets,reps:i.reps,scaled:!1,note:i.note}],n.push(i.note)),{...c,items:h}});return{...t,blocks:d,notes:[...new Set(n)]}}function q(s,t){let e=s.exercises[t.ex]?.label??t.ex,n=t.side?` (${t.side})`:"",r=t.per?` per ${t.per}`:"",a=[];if(t.sets&&t.sets>1&&a.push(`${t.sets} sets`),t.reps!==void 0){let i=t.effectiveReps!==void 0?` (min. ${t.effectiveReps}, split over the minute)`:"";a.push(`x ${t.reps}${r}${i}`)}return t.secs!==void 0&&a.push(`${t.secs} s${t.reps===void 0?r:""}`),t.restSec&&a.push(`rest ${t.restSec} s`),`${e}${n} ${a.join(", ")}${t.note?` - ${t.note}`:""}`.trim()}var m=_,H="bs-state-v1",R=()=>({bench:{},start:"",done:{},checks:{},history:[],notes:{},variants:{}}),o=R();try{o={...R(),...JSON.parse(localStorage.getItem(H)||"{}")}}catch{}var y=()=>{try{localStorage.setItem(H,JSON.stringify(o))}catch{}},u=s=>document.querySelector(s),l=s=>s.replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]),L=s=>`${s.getFullYear()}-${String(s.getMonth()+1).padStart(2,"0")}-${String(s.getDate()).padStart(2,"0")}`,M=()=>new Date(o.start+"T00:00:00"),v=s=>{let t=M();return t.setDate(t.getDate()+s-1),t},P=s=>s.toLocaleDateString(void 0,{weekday:"short",day:"numeric",month:"short"}),j=()=>{let s=new Date;return s.setHours(0,0,0,0),Math.round((s.getTime()-M().getTime())/864e5)+1},x=s=>parseInt(String(s),10)||0,V={pull:"Pull",push:"Push",dips:"Dips",lower:"Legs",mix:"Mix",benchmark:"Test"},C=o.start?{name:"cal"}:{name:"setup"},B=!1;function G(){let s=m.metrics.map(e=>`<label class="f"><span>${l(e.label)}<small>${l(e.cue)}</small></span>
+    <input type="number" inputmode="numeric" min="0" data-m="${e.id}" value="${o.bench[e.id]??""}"></label>`).join(""),t=m.metrics.filter(e=>e.variants.length>1).map(e=>`<label class="f"><span>${l(e.label.replace(/s$/,""))} variation</span>
+    <select data-v="${e.id}">${e.variants.map(n=>`<option${(o.variants[e.id]??e.variants[0])===n?" selected":""}>${l(n)}</option>`).join("")}</select></label>`).join("");return`<h1>Benchmark</h1>
+  <p class="mut">One maximum clean set per test, 3 to 5 minutes rest between tests. Enter the standard-field number even if you used an assisted variation. Burpees are tested later, on the first push day.</p>
+  <div id="err" class="err" role="alert"></div>${s}${t}
+  <label class="f"><span>Cycle start date</span><input type="date" id="start" value="${o.start||L(new Date)}"></label>
+  <button class="btn" data-save>Save and open calendar</button>${o.start?'<button class="btn ghost" data-back>Cancel</button>':""}`}function J(){let s=j(),t=s<1?`Starts ${P(M())}`:s>56?"Cycle complete. Time to retest.":`Day ${s} of 56`,e="";for(let n=1;n<=8;n++){e+=`<div class="wk">${n}</div>`;for(let r=1;r<=7;r++){let a=(n-1)*7+r,i=m.sessions.find(c=>c.dayOfCycle===a),d=`cell${a===s?" today":""}`;i?e+=`<button class="${d} t-${i.type}${o.done[i.id]?" done":""}" data-open="${i.id}"><b>${v(a).getDate()}</b><span>${V[i.type]}${o.done[i.id]?" \u2713":""}</span></button>`:a===56?e+=`<button class="${d} t-benchmark" data-newcycle><b>${v(a).getDate()}</b><span>Retest</span></button>`:e+=`<div class="${d} cardio"><b>${v(a).getDate()}</b><span>Cardio</span></div>`}}return`<h1>Training</h1><p class="mut">${l(t)}. Started ${P(M())}.</p>
+  <div class="grid">${e}</div>
+  <p class="mut">Cardio days are optional: run, walk or hike. The retest on day 56 starts the next cycle with new targets.</p>
+  <button class="btn ghost" data-edit>Edit benchmark numbers</button>
+  <button class="btn ghost" data-hist>Benchmark history</button>
+  <button class="btn ghost" data-backup>Backup and restore</button>
+  <button class="btn ghost" data-newcycle>Retest and start a new cycle</button>`}function K(s,t,e){let n=[e.rounds&&`${e.rounds} rounds`,e.minutes&&`${e.minutes} min`,e.everyMin&&e.everyMin>1&&`every ${e.everyMin} min`].filter(Boolean).join(", "),r="";e.kind==="emom_rotation"&&(r=`<button class="chip" data-iv="${(e.everyMin||1)*60},${x(e.minutes)*60}">Start EMOM, ${x(e.minutes)} min</button>`),e.kind==="amrap"&&(r=`<button class="chip" data-cd="${x(e.minutes)*60}">Start ${e.minutes} min countdown</button>`),e.kind==="rest"&&e.secs&&(r=`<button class="chip" data-cd="${e.secs}">Start ${e.secs/60} min rest</button>`),e.timer&&(r=`<button class="chip" data-iv="${e.timer.everyMin*60},${x(e.timer.forMin)*60}">Start EMOM, ${e.timer.forMin} min</button>`),e.kind==="benchmark_test"&&(r=`<button class="chip" data-cd="${(x(e.minutes)||3)*60}">Start 3:00</button>
+    <label class="f"><span>Burpees in 3 minutes</span><input type="number" inputmode="numeric" id="burp" value="${o.bench.burpee??""}"></label>
+    <button class="chip" data-burp>Save burpee benchmark</button>`);let a=(e.items??[]).map((i,d)=>{let c=`${s}:${t}:${d}`,h=i.slot!==void 0?`Minute ${i.slot}: `:i.everyMin?`Every ${i.everyMin} min for ${i.forMin} min: `:/^B\d$/.test(i.group??"")?`${i.group}: `:"",g=i.everyMin?`<button class="chip" data-iv="${i.everyMin*60},${x(i.forMin)*60}">Start</button>`:"",f=Y(i.ex,q(m,i)).replace(/NaN/g,"?");return`<div class="it"><label><input type="checkbox" data-k="${c}"${o.checks[c]?" checked":""}><span>${l(h+f)}</span></label>${g}</div>`}).join("");return`<section class="blk"><h2>${l(e.title)}${n?`<small>${l(n)}</small>`:""}</h2>
+    ${e.text?`<p>${l(e.text)}</p>`:""}${e.note?`<p class="note">${l(e.note)}</p>`:""}${r}${a}</section>`}function z(s){let t=E(m,m.sessions.find(r=>r.id===s),o.bench),e=m.warmups.find(r=>r.id===t.warmup),n=m.sessions.some(r=>r.id===s)&&t.blocks.some(r=>JSON.stringify(r.items??[]).includes("burpee"))&&o.bench.burpee===void 0;return`<button class="link" data-back>Back to calendar</button><h1>${l(t.title)}</h1>
+  <p class="mut">Week ${t.week}, day ${t.day}, ${P(v(t.dayOfCycle))}</p>
+  ${t.type==="benchmark"?'<button class="btn" data-edit>Enter benchmark numbers</button>':""}
+  ${n?'<p class="note">Burpee targets show ? until you record the burpee benchmark on the first push day.</p>':""}
+  <details><summary>Warm-up</summary><pre>${l(e.text)}</pre></details>
+  ${t.blocks.map((r,a)=>K(t.id,a,r)).join("")}
+  ${t.notes.map(r=>`<p class="note">${l(r)}</p>`).join("")}
+  <h2>Notes</h2><textarea data-note="${s}" placeholder="Band or weight used, how it felt, changes you made">${l(o.notes[s]??"")}</textarea>
+  <button class="btn${o.done[s]?" ghost":""}" data-done="${s}">${o.done[s]?"Done, tap to undo":"Mark session done"}</button>`}function Y(s,t){let n={pull:"pull",push:"push",dip:"dip",core:"core",squat:"squat",chin:"pull"}[s],r=n&&o.variants[n];if(!r)return t;let a=s==="chin"?/Banded/.test(r)?"Banded Chin-Up":"Chin-Up":r.replace(/s$/,"");return t.replace(m.exercises[s].label,a)}function Z(){let s=[...o.history.map(n=>({date:n.date,b:n.bench})),{date:o.start,b:o.bench}],t=n=>n?new Date(n+"T00:00:00").toLocaleDateString(void 0,{day:"numeric",month:"short",year:"2-digit"}):"",e=m.metrics.map(n=>`<tr><td>${l(n.label)}</td>${s.map((r,a)=>{let i=r.b[n.id],d=a>0?s[a-1].b[n.id]:void 0,c=i!==void 0&&d!==void 0?` (${i-d>=0?"+":""}${i-d})`:"";return`<td>${i===void 0?"-":i}${c}</td>`}).join("")}</tr>`).join("");return`<button class="link" data-back>Back to calendar</button><h1>Benchmark history</h1>
+  <p class="mut">Each column is the benchmark that started a cycle. Brackets show the change from the cycle before.</p>
+  <div class="tw"><table><tr><th></th>${s.map(n=>`<th>${t(n.date)}</th>`).join("")}</tr>${e}</table></div>`}function X(){let s=JSON.stringify(o);return`<button class="link" data-back>Back to calendar</button><h1>Backup and restore</h1>
+  <p class="mut">Your data lives only in this browser. Copy the text below somewhere safe. To restore, paste a saved copy over it and tap Restore.</p>
+  <div id="err" class="err" role="alert"></div>
+  <textarea id="bk">${l(s)}</textarea>
+  <button class="btn" data-copy>Copy backup text</button>
+  <a class="btn ghost" download="training-backup.json" href="data:application/json;charset=utf-8,${encodeURIComponent(s)}">Download backup file</a>
+  <button class="btn ghost" data-restore>Restore from the text above</button>`}function U(){u("#app").innerHTML={setup:G,day:()=>z(C.id),hist:Z,backup:X,cal:J}[C.name](),window.scrollTo(0,0)}var b=s=>{C=s,B=!1,U()},p=null,w=null,T=null,S=s=>{let t=Math.max(0,Math.ceil(s/1e3));return`${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`};function k(s=880,t=160){try{w??(w=new AudioContext);let e=w.createOscillator(),n=w.createGain();e.frequency.value=s,n.gain.value=.25,e.connect(n),n.connect(w.destination),e.start(),e.stop(w.currentTime+t/1e3)}catch{}try{navigator.vibrate?.(t)}catch{}}async function $(s,t){p={t0:Date.now(),total:0,every:0,n:0,sec:-1,...s},u("#tlab").textContent=t,k(660,80);try{T=await navigator.wakeLock?.request("screen")??null}catch{}}function O(){p=null,u("#tdisp").textContent="0:00",u("#tlab").textContent="Timer",T?.release().catch(()=>{}),T=null}setInterval(()=>{if(!p)return;let s=Date.now()-p.t0,t=u("#tdisp");if(p.mode==="sw"){t.textContent=S(s);return}if(p.mode==="cd"){let n=p.total-s;t.textContent=S(n);let r=Math.ceil(n/1e3);n<=0?(k(1e3,500),O()):r<=3&&r!==p.sec&&(p.sec=r,k(700,90));return}let e=Math.floor(s/p.every);t.textContent=`${S(p.every-s%p.every)}  #${e+1}`,s>=p.total?(k(1e3,600),O()):e>p.n&&(p.n=e,k(900,200))},250);document.addEventListener("click",s=>{let t=s.target.closest("[data-open],[data-back],[data-edit],[data-save],[data-done],[data-newcycle],[data-cd],[data-iv],[data-sw],[data-stop],[data-burp],[data-hist],[data-backup],[data-copy],[data-restore]");if(!t)return;let e=t.dataset;if(e.open)return b({name:"day",id:e.open});if(e.back!==void 0)return b({name:o.start?"cal":"setup"});if(e.edit!==void 0)return b({name:"setup"});if(e.cd)return void $({mode:"cd",total:+e.cd*1e3},"Countdown");if(e.iv){let[n,r]=e.iv.split(",").map(Number);return void $({mode:"iv",every:n*1e3,total:r*1e3},`Every ${n/60} min`)}if(e.sw!==void 0)return void $({mode:"sw"},"Stopwatch");if(e.stop!==void 0)return O();if(e.done)return o.done[e.done]=!o.done[e.done],y(),b({name:"day",id:e.done});if(e.burp!==void 0){let n=Number(u("#burp").value);Number.isInteger(n)&&n>=0&&u("#burp").value!==""&&(o.bench.burpee=n,y(),t.textContent="Saved");return}if(e.newcycle!==void 0){if(!B){B=!0,t.textContent="Tap again to start a new cycle";return}return o.history.push({date:o.start,bench:{...o.bench}}),o.done={},o.checks={},o.start="",y(),b({name:"setup"})}if(e.hist!==void 0)return b({name:"hist"});if(e.backup!==void 0)return b({name:"backup"});if(e.copy!==void 0){let n=u("#bk");n.select(),(navigator.clipboard?.writeText(n.value)??Promise.reject()).then(()=>{t.textContent="Copied"},()=>{document.execCommand("copy"),t.textContent="Copied"});return}if(e.restore!==void 0)try{let n=JSON.parse(u("#bk").value);if(typeof n!="object"||n===null||typeof n.bench!="object"||typeof n.done!="object")throw new Error("bad");return o={...R(),...n},y(),b({name:o.start?"cal":"setup"})}catch{u("#err").textContent="That text is not a valid backup. Paste the full text you copied earlier.";return}if(e.save!==void 0){let n={};document.querySelectorAll("[data-m]").forEach(a=>{a.value!==""&&(n[a.dataset.m]=Number(a.value))});let r=D(n);if(r.length){u("#err").textContent=`Check these fields: ${r.join(", ")}`;return}return document.querySelectorAll("[data-v]").forEach(a=>{o.variants[a.dataset.v]=a.value}),o.bench={...o.bench,...n},o.start=u("#start").value||L(new Date),y(),b({name:"cal"})}});document.addEventListener("change",s=>{let t=s.target;t.dataset.k&&(o.checks[t.dataset.k]=t.checked,y())});document.addEventListener("input",s=>{let t=s.target;t.dataset.note&&(o.notes[t.dataset.note]=t.value,y())});U();"serviceWorker"in navigator&&location.protocol==="https:"&&navigator.serviceWorker.register("sw.js").catch(()=>{});})();
+</script>
+</body>
+</html>
