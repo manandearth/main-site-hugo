@@ -1,5 +1,5 @@
 ---
-title: "Mountain Ink"
+title: "Mountain ink"
 tags: ["penart"]
 style: "style2 medium lightbox onscroll-fade-in"
 date: 2025-10-14

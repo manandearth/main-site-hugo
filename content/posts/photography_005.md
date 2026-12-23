@@ -1,5 +1,5 @@
 ---
-title: "livestock"
+title: "Livestock"
 style: "style2 medium lightbox onscroll-fade-in"
 date: 2026-06-12T22:12:47+02:00
 tags: ["photography"]

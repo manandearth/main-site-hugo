@@ -5,7 +5,7 @@ draft: false
 style: "style2 medium lightbox onscroll-fade-in"
 layout: "gallery"
 tags: ["photography"]
-title: "Sticky Flea Bane"
+title: "Sticky flea bane"
 content: |
 inlineImage: "images/photography_008/color_inner.jpg"
 images:

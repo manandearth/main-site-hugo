@@ -1,0 +1,9 @@
+####################### Spotlight #########################
+style: "style1 orient-right content-align-left image-position-center onscroll-image-fade-in"
+id: "first"
+title : "Trembling before god"
+content: |
+excerpt_start: 0
+excerpt_end: 326          # optional; omit it and nothing changes
+link: "/posts/words_009"
+image: "images/words_009/01_front.jpg"

@@ -1,5 +1,5 @@
 ---
-title: "fountain transformation"
+title: "Fountain transformation"
 tags: ["penart"]
 date: 2026-10-03T00:20:11+02:00
 style: "style2 medium lightbox onscroll-fade-in"

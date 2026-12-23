@@ -4,13 +4,13 @@ content: |
         <p>Click on the images for related posts</p>
 pictures:
 
-  - title: "Stick Flea Bane"
+  - title: "Sticky flea bane"
     content: "summer memory"
     thumb: "images/photography_008/06_front.jpg"
     button: "Details"
     link: "/posts/photography_008/"
 
-  - title: "A Solitary Tobacco Plant"
+  - title: "A Solitary tobacco plant"
     content: "street plant"
     thumb: "images/photography_007/01_front.jpg"
     button: "Details"

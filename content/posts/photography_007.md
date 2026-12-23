@@ -5,7 +5,7 @@ date: 2026-10-24T19:47:22+02:00
 draft: false
 layout: "gallery"
 tags: ["photography"]
-title: "A Solitary Tobacco Plant"
+title: "A solitary tobacco plant"
 content: |
 inlineImage: "images/photography_007/color_inner.jpg"
 images:
