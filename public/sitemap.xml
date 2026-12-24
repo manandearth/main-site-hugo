@@ -3,13 +3,19 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>/</loc>
-    <lastmod>2026-12-23T20:41:20+01:00</lastmod>
+    <lastmod>2026-12-24T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/posts/newsletter_004/</loc>
+    <lastmod>2026-12-24T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>/tags/newsletter/</loc>
+    <lastmod>2026-12-24T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/posts/</loc>
-    <lastmod>2026-12-23T20:41:20+01:00</lastmod>
+    <lastmod>2026-12-24T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/tags/</loc>
-    <lastmod>2026-12-23T20:41:20+01:00</lastmod>
+    <lastmod>2026-12-24T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/posts/words_009/</loc>
     <lastmod>2026-12-23T20:41:20+01:00</lastmod>
@@ -18,9 +24,6 @@
     <lastmod>2026-12-23T20:41:20+01:00</lastmod>
   </url><url>
     <loc>/posts/newsletter_003/</loc>
-    <lastmod>2026-12-17T00:00:00+00:00</lastmod>
-  </url><url>
-    <loc>/tags/newsletter/</loc>
     <lastmod>2026-12-17T00:00:00+00:00</lastmod>
   </url><url>
     <loc>/posts/words_008/</loc>
